@@ -1,8 +1,28 @@
 # Vincent Luhanga Portfolio
 
-React-only portfolio built with Vite.
+React portfolio built with Vite, Tailwind CSS v4, Motion and Lenis.
 
 Live site: https://vincent-luhanga.netlify.app
+
+## Structure
+
+- `src/content/site.js` holds all of the site's copy, projects, experience and contact details. Edit text here.
+- `src/pages/` has one file per page (Home, Projects, Experience, Contact, and the not-found page).
+- `src/sections/`, `src/components/` hold the hero, layout (navbar, mobile menu, footer, page transition) and shared UI pieces.
+- `src/lib/router.jsx` is a small router that works under both the GitHub Pages sub-path and the Netlify root.
+- `src/index.css` holds the Tailwind theme: colours, fonts and the light and dark tokens.
+
+Motion respects the visitor's reduced-motion setting: smooth scrolling, the splash and the page curtain are switched off and content appears without animation.
+
+## Fonts
+
+Plus Jakarta Sans and Inter are self-hosted in `public/fonts/` under the SIL Open Font License; the licence texts sit beside the font files.
+
+## Media
+
+- Project videos are screen recordings of local demo copies of each app, filled with invented data. No real accounts or customer data appear in them.
+- The Contact page background is the "code-closeup" clip from Mixkit (https://mixkit.co/free-stock-video/47321), used under the Mixkit Free License.
+- Company and institution logos belong to their owners and are shown only to identify employers and places of study. The PEP wordmark is the public-domain file from Wikipedia.
 
 ## Scripts
 
