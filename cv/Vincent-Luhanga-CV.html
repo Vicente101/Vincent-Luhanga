@@ -246,6 +246,20 @@
 
     .new-page { break-before: page; margin-top: 0; }
 
+    /* Private and company projects: the same rows, set tighter. */
+    .subhead {
+        margin: 11pt 0 6pt;
+        color: var(--muted);
+        font-size: 7.4pt;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .row.compact + .row.compact { margin-top: 5.5pt; }
+    .compact .meta { margin-top: 0.5pt; }
+    .compact .desc { margin-top: 1.5pt; }
+
     .links {
         display: flex;
         flex: none;
@@ -341,8 +355,8 @@
         <h2>Technical Skills</h2>
         <div class="row"><p class="side label">Languages</p><p>JavaScript, TypeScript, PHP, Java, SQL, HTML5, CSS3</p></div>
         <div class="row"><p class="side label">Frameworks &amp; Libraries</p><p>React, Laravel, Tailwind CSS</p></div>
-        <div class="row"><p class="side label">Databases</p><p>MySQL, Supabase</p></div>
-        <div class="row"><p class="side label">Tools</p><p>Git, GitHub, Docker, Vite, AWS, Netlify, Render, Claude Code, OpenAI Codex, GitHub Copilot</p></div>
+        <div class="row"><p class="side label">Data &amp; Cloud</p><p>MySQL, SQLite, Supabase, Aiven, AWS, Netlify, Render, Cloudflare</p></div>
+        <div class="row"><p class="side label">Tools</p><p>Git, GitHub, Docker, Vite, Claude Code, OpenAI Codex, GitHub Copilot</p></div>
         <div class="row"><p class="side label">Engineering Practices</p><p>Requirements analysis, system design, database design, REST APIs, testing and debugging, maintenance and support, agile delivery, adaptability, prompt engineering, UI/UX design</p></div>
     </section>
 
@@ -385,6 +399,18 @@
                 <ul>
                     <li class="duty">Customer service, cash handling and stock control in a fast-paced retail environment.</li>
                 </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Education</h2>
+        <div class="row">
+            <p class="side">Conferred 2026</p>
+            <div>
+                <p class="title">Bachelor of Software Engineering (with Distinction)</p>
+                <p class="meta">Zambia University College of Technology</p>
+                <p class="desc">Studies completed December 2025; degree conferred 2026.</p>
             </div>
         </div>
     </section>
@@ -461,16 +487,78 @@
                 </p>
             </div>
         </div>
-    </section>
 
-    <section>
-        <h2>Education</h2>
-        <div class="row">
-            <p class="side">Conferred 2026</p>
+        <p class="subhead">Private &amp; company work · source not public</p>
+
+        <div class="row compact">
+            <p class="side caps">Company Website</p>
             <div>
-                <p class="title">Bachelor of Software Engineering (with Distinction)</p>
-                <p class="meta">Zambia University College of Technology</p>
-                <p class="desc">Studies completed December 2025; degree conferred 2026.</p>
+                <div class="title-line">
+                    <p class="title">WebDev Technologies Website</p>
+                    <span class="links"><span class="status">Company project</span></span>
+                </div>
+                <p class="meta">React · Tailwind CSS · Motion · Vite · PHP</p>
+                <p class="desc">Marketing website for WebDev Technologies Limited, with a PHP contact-form backend that validates every field, limits messages per visitor and filters bots.</p>
+            </div>
+        </div>
+
+        <div class="row compact">
+            <p class="side caps">Invitations &amp; Ticketing</p>
+            <div>
+                <div class="title-line">
+                    <p class="title">DigiCard</p>
+                    <span class="links"><span class="status">Private repository</span></span>
+                </div>
+                <p class="meta">Laravel · React · Vite · Tailwind CSS</p>
+                <p class="desc">Invitations and tickets from design to door: organisers send cards by email and SMS, sell seated or general tickets paid by mobile money or card, and check guests in by QR code.</p>
+            </div>
+        </div>
+
+        <div class="row compact">
+            <p class="side caps">Vehicle Marketplace</p>
+            <div>
+                <div class="title-line">
+                    <p class="title">ZedVehicles</p>
+                    <span class="links"><span class="status">In active development at WebDev Technologies</span></span>
+                </div>
+                <p class="meta">Laravel · React · TypeScript · Tailwind CSS · Supabase</p>
+                <p class="desc">Zambia-first, multi-country vehicle marketplace for independent inspections, seller memberships and automotive services.</p>
+            </div>
+        </div>
+
+        <div class="row compact">
+            <p class="side caps">Fleet Operations</p>
+            <div>
+                <div class="title-line">
+                    <p class="title">Fleet Link</p>
+                    <span class="links"><span class="status">Private repository</span></span>
+                </div>
+                <p class="meta">Laravel · React · TypeScript · MySQL · Cloudflare R2</p>
+                <p class="desc">Fleet operations platform with role-based workspaces, vehicle and driver records, maintenance and compliance schedules with due-date alerts, and Excel, CSV and PDF reports.</p>
+            </div>
+        </div>
+
+        <div class="row compact">
+            <p class="side caps">Desktop Software</p>
+            <div>
+                <div class="title-line">
+                    <p class="title">ScaleLink</p>
+                    <span class="links"><span class="status">Private repository</span></span>
+                </div>
+                <p class="meta">C# · .NET · WPF · Flutter</p>
+                <p class="desc">Windows app that loads a shop’s products onto a DIGI SM-500 label scale over Ethernet, with Excel and CSV import and send-and-verify, plus a Flutter phone app that sends products through the PC.</p>
+            </div>
+        </div>
+
+        <div class="row compact">
+            <p class="side caps">Machine Learning</p>
+            <div>
+                <div class="title-line">
+                    <p class="title">Trade Market Indicator</p>
+                    <span class="links"><span class="status">Private repository</span></span>
+                </div>
+                <p class="meta">Python · LightGBM · FastAPI · pandas</p>
+                <p class="desc">Read-only gold market indicator: LightGBM models for each timeframe flag likely large moves in MetaTrader 5 price data, shown on a FastAPI dashboard and desktop alerts.</p>
             </div>
         </div>
     </section>

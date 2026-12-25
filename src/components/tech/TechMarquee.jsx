@@ -5,17 +5,19 @@ import Icon from '../ui/Icon';
 import { SplitWords } from '../ui/Reveal';
 import TechGlyph from './TechGlyph';
 
-// The second row starts halfway through the list, so the same names never sit one above the other.
-const half = Math.ceil(technologyStack.length / 2);
+// What the software is built with goes in the first row; the data, tools and AI around it in the second.
+// Every technology appears in exactly one row, so the two rows never show the same name.
+const BUILT_WITH = new Set(['Language', 'UI library', 'Framework', 'CSS framework', 'Styling', 'Markup']);
 const ROWS = [
-    { items: technologyStack, speed: -38 },
-    { items: [...technologyStack.slice(half), ...technologyStack.slice(0, half)], speed: 30 },
+    { items: technologyStack.filter((t) => BUILT_WITH.has(t.kind)), speed: -44 },
+    { items: technologyStack.filter((t) => !BUILT_WITH.has(t.kind)), speed: 34, outline: true },
 ];
 
 /**
- * The stack as two rows of tiles drifting in opposite directions. Scrolling speeds them up, and
- * scrolling back up turns them round. A row stops under the pointer, the button stops both, and
- * with reduced motion the tiles stand still in a wrapped grid. Screen readers get the plain list once.
+ * The stack as two lines of large type drifting in opposite directions: the first solid, the second
+ * in outline. Scrolling speeds them up, and scrolling back up turns them round. A name takes on its
+ * own colour under the pointer, a line stops while the pointer is on it, the button stops both, and
+ * with reduced motion the names stand still. Screen readers get the plain list once.
  */
 export default function TechMarquee() {
     const reduce = useReducedMotion();
@@ -39,7 +41,7 @@ export default function TechMarquee() {
             ref={band}
             data-nav-theme="dark"
             onPointerMove={follow}
-            className="tech-band theme-dark relative isolate overflow-hidden bg-ink-950 py-16 sm:py-20"
+            className="tech-band theme-dark relative isolate overflow-hidden bg-ink-950 py-16 sm:py-24"
             aria-labelledby="stack-title"
         >
             <div className="tech-band-glow" aria-hidden="true" />
@@ -78,17 +80,21 @@ export default function TechMarquee() {
             </ul>
 
             {reduce ? (
-                <ul className="container-x mt-10 grid grid-cols-2 gap-2 sm:mt-12 sm:flex sm:flex-wrap sm:gap-3" aria-hidden="true">
-                    {technologyStack.map((t) => (
-                        <li key={t.id} className="min-w-0">
-                            <Tile tech={t} still />
-                        </li>
-                    ))}
-                </ul>
-            ) : (
-                <div className="tech-band-rows mt-10 space-y-3 sm:mt-12 sm:space-y-4">
+                <div className="container-x mt-12 space-y-5 font-display text-[clamp(1.6rem,3.4vw,2.6rem)] leading-none font-bold tracking-tight sm:mt-14" aria-hidden="true">
                     {ROWS.map((row, i) => (
-                        <Row key={i} items={row.items} speed={row.speed} boost={boost} running={inView && !paused} />
+                        <ul key={i} className="flex flex-wrap items-center gap-x-[0.9em] gap-y-4">
+                            {row.items.map((t) => (
+                                <li key={t.id}>
+                                    <Name tech={t} outline={row.outline} />
+                                </li>
+                            ))}
+                        </ul>
+                    ))}
+                </div>
+            ) : (
+                <div className="tech-band-rows mt-12 font-display text-[clamp(2.1rem,5vw,4.25rem)] leading-none font-bold tracking-tight sm:mt-16">
+                    {ROWS.map((row, i) => (
+                        <Row key={i} items={row.items} outline={row.outline} speed={row.speed} boost={boost} running={inView && !paused} />
                     ))}
                 </div>
             )}
@@ -96,8 +102,8 @@ export default function TechMarquee() {
     );
 }
 
-/** One endless row: the list twice over, moved by hand each frame and wrapped at the width of one copy. */
-function Row({ items, speed, boost, running }) {
+/** One endless line: the list three times over, moved by hand each frame and wrapped at the width of one copy. */
+function Row({ items, outline, speed, boost, running }) {
     const copy = useRef(null);
     const width = useRef(0);
     const hovered = useRef(false);
@@ -122,46 +128,41 @@ function Row({ items, speed, boost, running }) {
         x.set(wrap(-width.current, 0, x.get() + move));
     });
 
-    const list = (ref) => (
-        <ul ref={ref} className="flex shrink-0" aria-hidden="true">
-            {items.map((t) => (
-                <li key={t.id} className="px-1.5 sm:px-2">
-                    <Tile tech={t} />
-                </li>
-            ))}
-        </ul>
-    );
-
     return (
-        <div onPointerEnter={() => (hovered.current = true)} onPointerLeave={() => (hovered.current = false)}>
+        <div className="py-[0.14em]" onPointerEnter={() => (hovered.current = true)} onPointerLeave={() => (hovered.current = false)}>
             <motion.div className="flex w-max will-change-transform" style={{ x }}>
-                {list(copy)}
-                {list(null)}
+                {[0, 1, 2].map((k) => (
+                    <ul key={k} ref={k === 0 ? copy : undefined} className="flex shrink-0 items-center" aria-hidden="true">
+                        {items.map((t) => (
+                            <li key={t.id} className="flex items-center">
+                                <Name tech={t} outline={outline} />
+                                <Slash />
+                            </li>
+                        ))}
+                    </ul>
+                ))}
             </motion.div>
         </div>
     );
 }
 
-/**
- * A technology: its glyph on a tinted plate, its name, and what kind of thing it is. `still` tiles
- * (the reduced-motion grid) are compact on phones, two to a row, and their words may wrap.
- */
-function Tile({ tech, still = false }) {
-    const nowrap = still ? 'sm:whitespace-nowrap' : 'whitespace-nowrap';
+/** A technology's glyph in its own colour, then its name, solid or in outline. */
+function Name({ tech, outline = false }) {
     return (
-        <div
-            className={`tech-tile relative flex items-center sm:gap-4 sm:py-3.5 sm:pr-7 sm:pl-3.5 ${still ? 'h-full gap-3 py-2.5 pr-3 pl-2.5' : 'gap-4 py-3 pr-6 pl-3'}`}
-            style={{ '--tile': tech.color }}
-        >
-            <span className={`tech-tile-plate relative grid shrink-0 place-items-center sm:size-12 ${still ? 'size-10' : 'size-11'}`} style={{ color: tech.color }}>
-                <svg viewBox="0 0 48 48" className="tech-glyph" style={{ '--glyph': '24px' }}>
-                    <TechGlyph type={tech.id} />
-                </svg>
-            </span>
-            <span className="relative flex min-w-0 flex-col">
-                <span className={`font-display font-semibold text-white sm:text-lg ${still ? 'text-sm' : 'text-base'} ${nowrap}`}>{tech.label}</span>
-                <span className={`mt-0.5 text-[0.6875rem] font-semibold tracking-[0.16em] text-white/50 uppercase ${nowrap}`}>{tech.kind}</span>
-            </span>
-        </div>
+        <span className="tech-name flex items-center gap-[0.32em]" style={{ '--tile': tech.color }}>
+            <svg viewBox="0 0 48 48" className="tech-glyph tech-name-glyph" style={{ '--glyph': '0.78em', color: tech.color }}>
+                <TechGlyph type={tech.id} />
+            </svg>
+            <span className={`tech-name-text ${outline ? 'tech-name-outline' : ''}`}>{tech.label}</span>
+        </span>
+    );
+}
+
+/** A thin slash between names, so a line reads like a path: JavaScript / TypeScript / React. */
+function Slash() {
+    return (
+        <svg viewBox="0 0 12 40" className="tech-slash" aria-hidden="true">
+            <path d="M10 2 2 38" />
+        </svg>
     );
 }

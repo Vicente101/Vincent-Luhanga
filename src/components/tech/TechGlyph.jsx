@@ -123,5 +123,60 @@ export default function TechGlyph({ type }) {
         );
     }
 
+    if (type === 'sqlite') {
+        return (
+            <>
+                <ellipse cx="19" cy="12" rx="12" ry="5" />
+                <path d="M7 12v22c0 2.8 5.4 5 12 5M31 12v5M7 23c0 2.8 5.4 5 12 5" />
+                <path d="M42 15c-8.5 1.5-14.5 8-16.5 18.5L24 43M42 15c.5 9.5-5 16.5-14.6 18.4" />
+            </>
+        );
+    }
+
+    if (type === 'aiven') {
+        return (
+            <>
+                <path d="M13 30c0-5 4.9-8 11-8s11 3 11 8-4.9 8-11 8-11-3-11-8Z" />
+                <path d="M15 25c-5-1.5-8-6-6-11 1.2 2.6 3.5 3.8 6 3.2M33 25c5-1.5 8-6 6-11-1.2 2.6-3.5 3.8-6 3.2" />
+                <path d="m14 34-6 3M34 34l6 3M17 37l-3 5M31 37l3 5M21 22v-4M27 22v-4" />
+            </>
+        );
+    }
+
+    if (type === 'aws') {
+        return (
+            <>
+                <text x="24" y="25">aws</text>
+                <path d="M9 31c9 5.5 21 5.5 30 0M34.5 28.5l4.5 2.5-3 4" />
+            </>
+        );
+    }
+
+    if (type === 'netlify') {
+        return (
+            <>
+                <path d="M24 5 43 24 24 43 5 24z" />
+                <path d="M17 26 26 17l5 11z" />
+                <circle cx="17" cy="26" r="2.6" className="tech-glyph-fill" />
+                <circle cx="26" cy="17" r="2.6" className="tech-glyph-fill" />
+                <circle cx="31" cy="28" r="2.6" className="tech-glyph-fill" />
+            </>
+        );
+    }
+
+    if (type === 'cloudflare') {
+        return <path d="M12 33h25.5a6.5 6.5 0 0 0 .8-12.95A11 11 0 0 0 17.4 17 8 8 0 0 0 12 33ZM6 39h22M32 39h5" />;
+    }
+
+    if (type === 'render') {
+        return (
+            <>
+                <rect x="7" y="27" width="34" height="13" rx="3" />
+                <path d="M24 21V7M17 14l7-7 7 7M22 33.5h12" />
+                <circle cx="14" cy="33.5" r="2" className="tech-glyph-fill" />
+            </>
+        );
+    }
+
     return <path d="m17 12-9 12 9 12M31 12l9 12-9 12M27 8l-6 32" />;
 }

@@ -272,23 +272,30 @@ export const moreProjects = [
     },
 ];
 
+// The Projects page wheel places these itself (StackConstellation), so order here is ring order.
 export const technologyStack = [
-    { id: 'javascript', label: 'JavaScript', x: 50, y: 9, color: '#f7df1e', kind: 'Language' },
-    { id: 'typescript', label: 'TypeScript', x: 66, y: 12, color: '#5aa7e8', kind: 'Language' },
-    { id: 'react', label: 'React', x: 80, y: 21, color: '#61dafb', kind: 'UI library' },
-    { id: 'java', label: 'Java', x: 89, y: 34, color: '#5b9bd5', kind: 'Language' },
-    { id: 'supabase', label: 'Supabase', x: 92, y: 50, color: '#4ade80', kind: 'Database' },
-    { id: 'laravel', label: 'Laravel', x: 89, y: 66, color: '#ff6b68', kind: 'Framework' },
-    { id: 'php', label: 'PHP', x: 80, y: 79, color: '#a7a9dc', kind: 'Language' },
-    { id: 'mysql', label: 'MySQL', x: 66, y: 88, color: '#67c5e8', kind: 'Database' },
-    { id: 'git', label: 'Git', x: 50, y: 91, color: '#f97352', kind: 'Version control' },
-    { id: 'tailwind', label: 'Tailwind CSS', x: 34, y: 88, color: '#38bdf8', kind: 'CSS framework' },
-    { id: 'css', label: 'CSS3', x: 20, y: 79, color: '#57a9e9', kind: 'Styling' },
-    { id: 'html', label: 'HTML5', x: 11, y: 66, color: '#ff7849', kind: 'Markup' },
-    { id: 'api', label: 'REST APIs', x: 8, y: 50, color: '#c8ddef', kind: 'API design' },
-    { id: 'codex', label: 'Codex', x: 11, y: 34, color: '#10a37f', kind: 'AI assistant' },
-    { id: 'copilot', label: 'Copilot', x: 20, y: 21, color: '#c084fc', kind: 'AI assistant' },
-    { id: 'claude', label: 'Claude Code', x: 34, y: 12, color: '#d97757', kind: 'AI assistant' },
+    { id: 'javascript', label: 'JavaScript', color: '#f7df1e', kind: 'Language' },
+    { id: 'typescript', label: 'TypeScript', color: '#5aa7e8', kind: 'Language' },
+    { id: 'react', label: 'React', color: '#61dafb', kind: 'UI library' },
+    { id: 'java', label: 'Java', color: '#5b9bd5', kind: 'Language' },
+    { id: 'laravel', label: 'Laravel', color: '#ff6b68', kind: 'Framework' },
+    { id: 'php', label: 'PHP', color: '#a7a9dc', kind: 'Language' },
+    { id: 'git', label: 'Git', color: '#f97352', kind: 'Version control' },
+    { id: 'tailwind', label: 'Tailwind CSS', color: '#38bdf8', kind: 'CSS framework' },
+    { id: 'css', label: 'CSS3', color: '#57a9e9', kind: 'Styling' },
+    { id: 'html', label: 'HTML5', color: '#ff7849', kind: 'Markup' },
+    { id: 'api', label: 'REST APIs', color: '#c8ddef', kind: 'API design' },
+    { id: 'codex', label: 'Codex', color: '#10a37f', kind: 'AI assistant' },
+    { id: 'copilot', label: 'Copilot', color: '#c084fc', kind: 'AI assistant' },
+    { id: 'claude', label: 'Claude Code', color: '#d97757', kind: 'AI assistant' },
+    { id: 'supabase', label: 'Supabase', color: '#4ade80', kind: 'Database' },
+    { id: 'mysql', label: 'MySQL', color: '#67c5e8', kind: 'Database' },
+    { id: 'aws', label: 'AWS', color: '#ff9900', kind: 'Cloud platform' },
+    { id: 'sqlite', label: 'SQLite', color: '#8fb8ff', kind: 'Database' },
+    { id: 'aiven', label: 'Aiven', color: '#ff6f61', kind: 'Managed databases' },
+    { id: 'netlify', label: 'Netlify', color: '#32d6d2', kind: 'Web hosting' },
+    { id: 'cloudflare', label: 'Cloudflare', color: '#fbad41', kind: 'CDN & DNS' },
+    { id: 'render', label: 'Render', color: '#e6e8ee', kind: 'Cloud hosting' },
 ];
 
 export const skillsIntro = {
@@ -299,7 +306,7 @@ export const skillsIntro = {
 export const skillGroups = [
     { title: 'Languages', items: ['JavaScript', 'TypeScript', 'PHP', 'Java', 'SQL', 'HTML5', 'CSS3'] },
     { title: 'Frameworks & Libraries', items: ['React', 'Laravel', 'Tailwind CSS'] },
-    { title: 'Databases', items: ['MySQL', 'Supabase'] },
+    { title: 'Data & Cloud', items: ['MySQL', 'SQLite', 'Supabase', 'Aiven', 'AWS', 'Netlify', 'Render', 'Cloudflare'] },
     { title: 'Tools', items: ['Git', 'GitHub', 'Vite', 'Claude Code', 'OpenAI Codex', 'GitHub Copilot'] },
     { title: 'Engineering Practices', items: ['Requirements Analysis', 'System Design', 'Database Design', 'REST APIs', 'Testing & Debugging', 'Maintenance & Support', 'Agile Delivery', 'Prompt Engineering', 'UI/UX Design'] },
 ];
